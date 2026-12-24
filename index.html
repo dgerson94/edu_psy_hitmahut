@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- אין connect-src: הדפדפן חוסם כל שליחת נתונים מהדף החוצה -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5f53">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ההתמחות שלי">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<title>מעקב חובות התמחות</title>
+<style>
+:root{--g:#0b6e5f;--gd:#0a4f47;--soft:#e0efed;--bg:#edf3f1;--ink:#16211f;--mut:#50615d;--line:#d5e0dd;--warn:#a8480c;--warnbg:#fdeedd;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Arial,sans-serif;padding:max(12px,env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
+main,header{max-width:900px;margin:0 auto 14px}
+header{background:linear-gradient(225deg,var(--g),var(--gd));color:#fff;border-radius:20px;padding:20px}
+h1{margin:0 0 4px;font-size:1.7rem;line-height:1.2}h2{margin:0 0 4px;font-size:1.15rem}h3{margin:18px 0 2px;font-size:1rem}
+header p{margin:0 0 12px}
+.chip{display:inline-block;border:1px solid #ffffff66;background:#ffffff26;border-radius:99px;padding:3px 12px;margin:0 0 6px 4px;font-size:.85rem;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:.9rem;margin:2px 0}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.92rem;margin:10px 0}
+.note.w{background:var(--warnbg)}
+.warn{color:var(--warn);font-weight:600;font-size:.88rem;margin:2px 0}.ok{color:var(--g);font-weight:700}p.ok{margin:2px 0;font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.big{font-size:1.7rem;font-weight:800;line-height:1.2}.big small{font-size:.9rem;font-weight:600;color:var(--mut)}
+progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:#d5e1de;margin:6px 0}
+progress::-webkit-progress-bar{background:#d5e1de}progress::-webkit-progress-value{background:var(--g)}progress::-moz-progress-bar{background:var(--g)}
+.row{border-bottom:1px solid var(--line);padding:10px 0}.row:last-child{border:0}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:700}.top span:last-child{white-space:nowrap}
+fieldset{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;min-width:0}legend{font-weight:800;padding:0 6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+label{font-weight:600;font-size:.92rem;min-width:0}.full{grid-column:1/-1}
+/* 16px לפחות: אחרת אייפון עושה זום בכל לחיצה על שדה */
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px;border:1px solid #b9cac6;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px}
+input[type=checkbox]{display:inline-block;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--g);flex:none}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+button{min-height:46px;border:0;border-radius:12px;padding:10px 18px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.s{background:var(--soft);color:var(--gd)}button.d{background:none;color:var(--warn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btns.sm button{min-height:44px;padding:6px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid #e39b3b;outline-offset:2px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;min-width:0;background:none;color:var(--mut);border-radius:0;padding:7px 0;font-size:.76rem;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--gd);border-color:var(--g)}nav i{display:block;font-style:normal;font-size:1.25rem;line-height:1.3}
+#toast{position:fixed;inset:auto 16px calc(88px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:#16211f;color:#fff;border-radius:12px;padding:12px 16px;text-align:center;z-index:3}
+#toast:empty{display:none}#toast.bad{background:#9c2b10}
+[hidden]{display:none!important}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<header>
+  <h1>מעקב חובות התמחות</h1>
+  <p>פסיכולוגיה חינוכית: הדרכות, מקרים, השתלמויות והכנה לבחינה במקום אחד.</p>
+  <span class="chip">🔒 הנתונים נשמרים רק בטלפון שלך</span><span class="chip">בלי חשבון</span>
+</header>
+
+<main>
+<section data-tab="home">
+  <div class="card" id="install">
+    <h2>📲 קודם כול: להוסיף למסך הבית</h2>
+    <p class="mut">כדאי לעשות את זה <b>לפני</b> שמזינים נתונים, ומשם והלאה להיכנס רק דרך הסמל במסך הבית. דפדפן רגיל עלול למחוק נתונים של אתר שלא נכנסים אליו.</p>
+    <p class="note"><b>אייפון:</b> בספארי, כפתור השיתוף ← ״הוספה למסך הבית״.<br><b>אנדרואיד:</b> בכרום, תפריט ⋮ ← ״הוספה למסך הבית״.</p>
+  </div>
+  <div class="card note w" id="backupWarn"></div>
+  <details class="card" id="priorCard">
+    <summary>✍️ מה שכבר עשיתי: רישום מרוכז</summary>
+    <p class="mut">כותבים רק כמה נעשה <b>עד היום</b>, בלי תאריכים ובלי פרטים. מה שלא רלוונטי משאירים ריק. אפשר לחזור ולתקן בכל זמן.</p>
+    <form id="prior"></form>
+    <p class="note w">מכאן והלאה רושמים בלשוניות רק דברים <b>חדשים</b>, כדי שלא ייספרו פעמיים. טיפול שעוד לא הגיע לסף הפגישות רושמים בלשונית ״מקרים״.</p>
+    <p class="mut">בסוף ההתמחות הגיליון הרשמי ידרוש פירוט של כל מקרה וחתימות מדריכים, אז כדאי לשמור את החומרים מהתקופה הזו.</p>
+  </details>
+  <div class="card">
+    <h2>ההתקדמות שלי</h2>
+    <p class="mut" id="yearLine"></p>
+    <div class="grid" id="cards"></div>
+    <p class="mut">הקצב הוא חלוקה שווה בין השנים, להתמצאות בלבד. הדרישה הרשמית היא לכל ההתמחות.</p>
+  </div>
+  <div class="card">
+    <h2>הפרטים שלי</h2>
+    <form id="me">
+      <label>כמה שנים סך הכול?<select name="years"><option value="4">4 (חצי משרה)</option><option value="3">3</option><option value="2">2 (משרה מלאה)</option></select></label>
+      <label>באיזו שנה עכשיו?<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="full">הערה לעצמי<textarea name="note" rows="2" placeholder="מוסד, מדריכים, תאריכים חשובים…"></textarea></label>
+    </form>
+  </div>
+</section>
+
+<section data-tab="reqs" hidden><div id="reqs"></div></section>
+
+<section data-tab="sup" hidden>
+  <div class="card">
+    <h2>רישום הדרכה</h2>
+    <p class="mut">פרטנית נספרת במלואה. קבוצתית: שעה וחצי = שעה מוכרת, עד מחצית מכל תחום.</p>
+    <p class="note">הדרכות מהעבר? בלשונית ״סקירה״ אפשר לרשום רק את המספר הכולל, בלי פרטים.</p>
+    <form data-list="sup">
+      <label>תאריך<input type="date" name="date" required></label>
+      <label>תחום<select name="area"><option value="sys">מערכת</option><option value="diag">פסיכודיאגנוסטיקה</option><option value="ther">פסיכותרפיה</option></select></label>
+      <label>סוג<select name="kind"><option value="ind">פרטנית</option><option value="grp">קבוצתית</option></select></label>
+      <label>שעות בפועל<input type="number" name="h" min="0.25" step="0.25" value="1.5" inputmode="decimal" required></label>
+      <label class="full">שם המדריך/ה<input name="who" list="whos" autocomplete="off" required></label>
+      <label class="full chk"><input type="checkbox" name="other">מדריך/ה מתחום אחר בפסיכולוגיה (עד 50 שעות)</label>
+      <label class="full">הערה<input name="note"></label>
+      <div class="full btns"><button>שמירה</button><button type="button" class="s" data-cancel hidden>ביטול עריכה</button></div>
+      <p class="full mut">הדרכה קבוצתית מוכרת בקבוצה של עד 4 מתמחים, ולפחות 12 פגישות לאורך חצי שנה. נדרשת לפחות שעה וחצי הדרכה בשבוע.</p>
+    </form>
+    <datalist id="whos"></datalist>
+  </div>
+  <div class="card"><h2>ההדרכות שלי</h2><div id="list-sup"></div></div>
+</section>
+
+<section data-tab="cases" hidden>
+  <div class="card">
+    <h2>רישום מקרה</h2>
+    <p class="note w">בלי שמות או פרטים מזהים. רק קוד או כינוי, למשל ״ילדה, כיתה ג׳״.</p>
+    <form data-list="cases">
+      <label class="full">סוג המקרה<select name="type">
+        <optgroup label="מערכת"><option value="sys_r">מערכתי בשגרה</option><option value="sys_c">מערכתי במשבר או חירום</option></optgroup>
+        <optgroup label="אבחון"><option value="ld">פסיכודידקטי (לקויות למידה)</option><option value="ld_adhd">פסיכודידקטי כולל הערכת קשב</option><option value="formal">אבחון פורמלי / הערכה פסיכולוגית</option></optgroup>
+        <optgroup label="פסיכותרפיה"><option value="long">טיפול ארוך טווח (24+ פגישות)</option><option value="short">טיפול קצר מועד (12+ פגישות)</option><option value="brief">טיפול של 5+ פגישות</option><option value="cons">קונסולטציה לצוות חינוכי (5+ פגישות)</option></optgroup>
+      </select></label>
+      <p class="full note" id="typeHint" style="margin:0"></p>
+      <label>קוד / כינוי<input name="code" required autocomplete="off"></label>
+      <label>שכבת גיל<select name="age"><option value="">לא צוין</option><option>גיל רך</option><option>יסודי</option><option>על־יסודי</option></select></label>
+      <label data-for="ther">פגישות עד כה<input type="number" name="n" min="0" step="1" value="1" inputmode="numeric"></label>
+      <label>תאריך התחלה<input type="date" name="date"></label>
+      <label>שנת התמחות<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>כמה מקרים כאלה?<input type="number" name="qty" min="1" step="1" value="1" inputmode="numeric" required></label>
+      <label class="full" data-for="ther">גישה טיפולית<input name="approach" list="apps" autocomplete="off"></label>
+      <label class="full" data-for="formal">סוג האבחון<input name="kind" list="kinds" autocomplete="off"></label>
+      <label class="full chk" data-for="ther"><input type="checkbox" name="form">נעשתה הערכה ונכתבה פורמולציה טיפולית</label>
+      <label class="full chk" data-for="ther"><input type="checkbox" name="group">טיפול קבוצתי (נחשב מקרה אחד, לא ארוך טווח)</label>
+      <label class="full chk" data-for="sys diag"><input type="checkbox" name="done" checked>המקרה הושלם</label>
+      <label class="full">כלי אבחון, סיבת פנייה, הערות<textarea name="note" rows="2"></textarea></label>
+      <div class="full btns"><button>שמירה</button><button type="button" class="s" data-cancel hidden>ביטול עריכה</button></div>
+    </form>
+    <datalist id="apps"><option>דינמי<option>CBT<option>נרטיבי<option>משפחתי-מערכתי<option>קבוצתי</datalist>
+    <datalist id="kinds"><option>אבחון פסיכולוגי<option>הערכה רגשית<option>הערכת מסוכנות לאובדנות</datalist>
+  </div>
+  <div class="card"><h2>המקרים שלי</h2><div id="list-cases"></div></div>
+</section>
+
+<section data-tab="trn" hidden>
+  <div class="card">
+    <h2>השתלמויות: 100 שעות</h2>
+    <p class="mut">לפחות 30 שעות בכל אחד משלושת תחומי הליבה, במוסד אקדמי מוכר, במדרשה או במרכז ההכשרה של משרד הבריאות.</p>
+    <form data-list="trn">
+      <label class="full">נושא ההשתלמות<input name="name" required></label>
+      <label>תחום<select name="area"><option value="sys">מערכת</option><option value="diag">פסיכודיאגנוסטיקה</option><option value="ther">פסיכותרפיה</option><option value="gen">אחר (אתיקה, חירום…)</option></select></label>
+      <label>שעות<input type="number" name="h" min="0.5" step="0.5" inputmode="decimal" required></label>
+      <label>מוסד ומרצה<input name="who"></label>
+      <label>שנת התמחות<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <div class="full btns"><button>שמירה</button><button type="button" class="s" data-cancel hidden>ביטול עריכה</button></div>
+    </form>
+    <div id="list-trn"></div>
+  </div>
+  <div class="card">
+    <h2>מסגרות: שנה בכל אחת</h2>
+    <p class="mut">לפחות שנה בחצי משרה בכל אחד משלושת הסוגים. רושמים כמה חודשים נצברו.</p>
+    <form id="fw">
+      <label>בית ספר יסודי<input type="number" name="elem" min="0" inputmode="numeric"></label>
+      <label>חינוך מיוחד<input type="number" name="sped" min="0" inputmode="numeric"></label>
+      <label class="full">גיל רך, חטיבה, תיכון או פנימייה<input type="number" name="third" min="0" inputmode="numeric"></label>
+    </form>
+  </div>
+  <div class="card">
+    <h2>מקרים כתובים לבחינה</h2>
+    <p class="mut">שלושה מקרים, משתי שכבות גיל לפחות. ההגשה עד 3 שבועות לפני הבחינה.</p>
+    <form id="exam"></form>
+  </div>
+  <div class="card"><h2>מסמכים ומשימות</h2><div id="checks"></div>
+    <p class="note"><b>מועד קיץ:</b> הגשת הבקשה עד 28.2, השלמת מסמכים עד 1.3.<br><b>מועד חורף:</b> הגשת הבקשה עד 31.7, השלמת מסמכים עד 1.8.<br>(לפי נוהל 12.2026. כדאי לבדוק שוב חצי שנה לפני הסיום.)</p>
+  </div>
+</section>
+
+<section data-tab="backup" hidden>
+  <div class="card">
+    <h2>גיבוי הנתונים</h2>
+    <p class="mut">הנתונים קיימים רק בטלפון הזה. אם הוא יאבד או יוחלף, רק קובץ גיבוי ישחזר אותם. כדאי לשמור גיבוי פעם בחודש.</p>
+    <div class="btns"><button id="doBackup">⬇️ שמירת גיבוי</button><button class="s" id="doImport">⬆️ שחזור מגיבוי</button></div>
+    <input type="file" id="file" accept=".txt,text/plain" hidden aria-label="קובץ גיבוי">
+    <p class="mut" id="backupLine"></p>
+  </div>
+  <div class="card">
+    <h2>סיכום להגשה</h2>
+    <p class="mut">כל החובות והרישומים, מסודרים לפי ״גיליון ריכוז נתוני ההתמחות״ הרשמי. נוח להעתקה לטופס ולפגישה עם האחראי/ת על ההתמחות.</p>
+    <div class="btns"><button id="doSummary">📄 הורדת סיכום</button></div>
+  </div>
+  <div class="card">
+    <h2>מקורות</h2>
+    <p class="mut">הדרישות הן למי שהתחילה התמחות אחרי 1.1.2024.</p>
+    <p><a target="_blank" rel="noopener" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-educational_psychology_internship_guidelines/he/subjects_medical-professions-licensing_files_educational-psychology-internship-guidelines-124.pdf">הנחיות להתמחות (5.2026)</a><br>
+    <a target="_blank" rel="noopener" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-educational_psychology_end_inter_guidelines/he/subjects_medical-professions-licensing_files_educational_psychology_end_inter_guidelines.pdf">נוהל בחינת סיום (12.2026)</a><br>
+    <a target="_blank" rel="noopener" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-educational_psycology_rikuz/he/subjects_medical-professions-licensing_forms_educational_psycology_rikuz.docx">גיליון ריכוז נתונים</a><br>
+    <a target="_blank" rel="noopener" href="https://www.gov.il/BlobFolder/policy/psyc-absence/he/files_circulars_psyc_psyc-absence.pdf">הנחיות היעדרות (10.2026)</a></p>
+    <p class="mut">מעקב אישי בלבד, לא אישור רשמי. בכל ספק לגבי ספירה, לבדוק עם המדריך/ה האחראי/ת.</p>
+  </div>
+  <div class="card"><button class="d" id="wipe">מחיקת כל הנתונים</button></div>
+</section>
+</main>
+
+<nav aria-label="ראשי">
+  <button data-go="home"><i>🏠</i>סקירה</button><button data-go="reqs"><i>🎯</i>חובות</button><button data-go="sup"><i>🗓️</i>הדרכות</button><button data-go="cases"><i>🧩</i>מקרים</button><button data-go="trn"><i>🎓</i>הכשרות</button><button data-go="backup"><i>💾</i>גיבוי</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script id="calc">
+// חישוב בלבד, בלי DOM. נבדק ב-test.mjs
+const AREAS={sys:{t:'מערכת',req:100},diag:{t:'פסיכודיאגנוסטיקה',req:60},ther:{t:'פסיכותרפיה',req:140}};
+const TYPES={
+  sys_r:{g:'sys',t:'מערכתי בשגרה',hint:'10 מקרים מערכתיים בסך הכול. הרצאה או מפגש חד־פעמי לא נספרים.'},
+  sys_c:{g:'sys',t:'מערכתי במשבר או חירום',hint:'נדרשים 2 עד 4 מתוך 10 המקרים המערכתיים.'},
+  ld:{g:'diag',t:'פסיכודידקטי',hint:'לפחות 8 אבחונים פסיכודידקטיים, כולל התייחסות לתחום הרגשי.'},
+  ld_adhd:{g:'diag',t:'פסיכודידקטי + קשב',hint:'נספר כאבחון פסיכודידקטי אחד, וגם כאחת מ־4 הערכות הקשב הנדרשות.'},
+  formal:{g:'diag',t:'אבחון פורמלי',hint:'8 עד 12 אבחונים, משני סוגים לפחות. נדרשים מפגש ישיר עם הילד/ה וחוות דעת כתובה.'},
+  long:{g:'ther',t:'טיפול ארוך טווח',min:24,hint:'לפחות 3 טיפולים. נספר רק מהפגישה ה־24. אם הסתיים קודם, אפשר לערוך ולשנות את הסוג.'},
+  short:{g:'ther',t:'טיפול קצר מועד',min:12,hint:'לפחות 5 טיפולים. נספר רק מהפגישה ה־12.'},
+  brief:{g:'ther',t:'טיפול של 5+ פגישות',min:5,hint:'עד 17 טיפולים נספרים. כל הפגישות עם הורה או ילד/ה.'},
+  cons:{g:'ther',t:'קונסולטציה לצוות',min:5,hint:'5 עד 10 מקרים, אחרי מפגש הערכה או היכרות עם הילד/ה.'}
+};
+// רישום מרוכז: [כותרת, {מפתח: תווית}]
+const PRIOR=[
+  ['הדרכה',{sys_ind:'מערכת, פרטנית',sys_grp:'מערכת, קבוצתית',diag_ind:'אבחון, פרטנית',diag_grp:'אבחון, קבוצתית',ther_ind:'טיפול, פרטנית',ther_grp:'טיפול, קבוצתית'}],
+  ['מקרים מערכתיים',{sys_r:'בשגרה',sys_c:'במשבר או חירום'}],
+  ['אבחונים',{ld:'פסיכודידקטי בלי הערכת קשב',ld_adhd:'פסיכודידקטי עם הערכת קשב',formal:'פורמלי / הערכה פסיכולוגית'}],
+  ['טיפולים שהגיעו לסף',{long:'ארוכי טווח (24+ פגישות)',short:'קצרי מועד (12+ פגישות)',brief:'5+ פגישות',cons:'קונסולטציה (5+ פגישות)',form:'בכמה מכולם נכתבה פורמולציה?'}],
+  ['השתלמויות (שעות)',{trn_sys:'מערכת',trn_diag:'פסיכודיאגנוסטיקה',trn_ther:'פסיכותרפיה',trn_gen:'אחר'}]
+];
+const EXAM={sys:'מערכת (עד 5 עמודים)',diag:'פסיכודיאגנוסטיקה (עד 8 עמודים)',ther:'פסיכותרפיה, 24+ מפגשים (עד 5 עמודים)'};
+const sum=(a,f)=>a.reduce((x,e)=>x+f(e),0);
+const uniq=a=>new Set(a.map(x=>String(x||'').trim().toLowerCase()).filter(Boolean)).size;
+const credited=e=>e.kind==='grp'?e.h/1.5:e.h;
+const counts=e=>TYPES[e.type].min?e.n>=TYPES[e.type].min&&!(e.type==='long'&&e.group):!!e.done;
+
+// הופך את הרישום המרוכז לרישומים רגילים, כדי שאותם כללים ותקרות יחולו עליו
+function withPrior(s){
+  const p=s.prior;
+  return{...s,
+    sup:s.sup.concat(Object.keys(AREAS).flatMap(area=>['ind','grp'].map(kind=>({area,kind,h:p[area+'_'+kind]*p.unit})))),
+    cases:s.cases.concat(Object.keys(TYPES).map(type=>({type,qty:p[type],n:Infinity,done:true}))),
+    trn:s.trn.concat([...Object.keys(AREAS),'gen'].map(area=>({area,h:p['trn_'+area]})))};
+}
+// מחזיר את כל החובות. השורה הראשונה בכל קבוצה היא הסך הכול.
+function requirements(s){
+  s=withPrior(s);
+  const sup=Object.entries(AREAS).map(([k,a])=>{
+    const m=s.sup.filter(e=>e.area===k),half=a.req/2;
+    const ind=sum(m.filter(e=>e.kind==='ind'),e=>e.h),raw=sum(m.filter(e=>e.kind==='grp'),e=>e.h);
+    const grp=Math.min(raw/1.5,half);
+    return{t:a.t,have:ind+grp,req:a.req,u:'שעות',note:`פרטנית ${fmt(ind)} מתוך ${half} לפחות · קבוצתית מוכרת ${fmt(grp)} (נוכחות ${fmt(raw)}, תקרה ${half})`};
+  });
+  const done=s.cases.filter(counts),open=s.cases.filter(e=>!counts(e));
+  const n=(...t)=>sum(done.filter(e=>t.includes(e.type)),e=>e.qty);
+  const wip=(...t)=>{const x=sum(open.filter(e=>t.includes(e.type)),e=>e.qty);return x?`בתהליך: ${x}`:''};
+  const ther=done.filter(e=>TYPES[e.type].g==='ther');
+  const formulated=sum(s.cases.filter(e=>TYPES[e.type].g==='ther'&&e.form),e=>e.qty)+s.prior.form;
+  const crisis=n('sys_c'),ld=n('ld','ld_adhd'),formal=n('formal');
+  const direct=Math.min(20,Math.min(ld,12)+Math.min(formal,12));
+  const trn=k=>sum(s.trn.filter(e=>e.area===k),e=>e.h);
+  const exams=Object.keys(EXAM).filter(k=>s.exam[k].done);
+  const fw=[['elem','בית ספר יסודי'],['sped','חינוך מיוחד'],['third','גיל רך / חטיבה / תיכון / פנימייה']];
+  return[
+    {t:'הדרכה',pace:1,rows:[
+      {t:'סך הכול שעות מוכרות',have:sum(sup,r=>Math.min(r.have,r.req)),req:300,u:'שעות',note:'שעות מעבר לדרישה בתחום אחד לא משלימות תחום אחר.'},...sup,
+      {t:'מדריכים בפסיכולוגיה חינוכית',have:uniq(s.sup.filter(e=>!e.other).map(e=>e.who)),req:2,u:'מדריכים'},
+      {t:'מדריך/ה מתחום אחר',have:sum(s.sup.filter(e=>e.other),credited),max:50,u:'שעות',over:'רק 50 שעות מוכרות, ולכן הסך הכול למעלה גבוה מהמוכר בפועל.'}]},
+    {t:'מקרים מערכתיים',pace:1,rows:[
+      {t:'סך הכול',have:n('sys_r')+Math.min(crisis,4),req:10,u:'מקרים',note:wip('sys_r','sys_c')},
+      {t:'מתוכם במשבר או חירום',have:crisis,req:2,u:'מקרים',note:'נספרים עד 4'}]},
+    {t:'אבחון והערכה',pace:1,rows:[
+      {t:'סך הכול',have:direct+Math.min(30,formulated),req:50,u:'מקרים',note:'20 אבחונים + 30 הערכות בתוך טיפולים'},
+      {t:'אבחונים',have:direct,req:20,u:'מקרים',note:wip('ld','ld_adhd','formal')},
+      {t:'פסיכודידקטיים',have:ld,req:8,u:'מקרים'},
+      {t:'מתוכם עם הערכת קשב',have:n('ld_adhd'),req:4,u:'מקרים'},
+      {t:'פורמליים / הערכות פסיכולוגיות',have:formal,req:8,u:'מקרים',note:'נספרים עד 12'},
+      {t:'סוגי אבחון פורמלי',have:uniq(done.filter(e=>e.type==='formal').map(e=>e.kind)),req:2,u:'סוגים'},
+      {t:'הערכה ופורמולציה בתוך טיפול',have:formulated,req:30,u:'מקרים',note:'מסמנים בתוך רישום של טיפול'}]},
+    {t:'פסיכותרפיה',pace:1,rows:[
+      {t:'סך הכול',have:n('long','short')+Math.min(n('brief'),17)+Math.min(n('cons'),10),req:30,u:'מקרים',note:wip('long','short','brief','cons')},
+      {t:'ארוך טווח (24+)',have:n('long'),req:3,u:'מקרים',note:wip('long')},
+      {t:'קצר מועד (12+)',have:n('short'),req:5,u:'מקרים',note:wip('short')},
+      {t:'טיפול של 5+ פגישות',have:n('brief'),max:17,u:'מקרים',note:wip('brief'),over:'רק 17 נספרים.'},
+      {t:'קונסולטציה (5+)',have:n('cons'),req:5,u:'מקרים',note:['נספרים עד 10',wip('cons')].filter(Boolean).join(' · ')},
+      {t:'גישות טיפוליות',have:uniq(ther.map(e=>e.approach)),req:2,u:'גישות'},
+      {t:'שכבות גיל',have:uniq(ther.map(e=>e.age)),req:2,u:'שכבות'}]},
+    {t:'השתלמויות',pace:1,rows:[
+      {t:'סך הכול',have:sum(s.trn,e=>e.h),req:100,u:'שעות'},
+      ...Object.entries(AREAS).map(([k,a])=>({t:a.t,have:trn(k),req:30,u:'שעות'}))]},
+    {t:'מסגרות',rows:[
+      {t:'סוגי מסגרות שהושלמו',have:fw.filter(([k])=>s.fw[k]>=12).length,req:3,u:'סוגים'},
+      ...fw.map(([k,t])=>({t,have:s.fw[k],req:12,u:'חודשים'}))]},
+    {t:'מקרים לבחינה',rows:[
+      {t:'מקרים כתובים',have:exams.length,req:3,u:'מקרים'},
+      {t:'שכבות גיל',have:uniq(exams.map(k=>s.exam[k].age)),req:2,u:'שכבות'}]}
+  ];
+}
+const met=r=>r.max!=null?r.have<=r.max:r.have>=r.req-1e-9;
+function fmt(x){return String(Math.round(x*10)/10)}
+
+// מנקה נתונים שנטענו מהאחסון או מקובץ גיבוי. זורק שגיאה אם זה לא קובץ שלנו.
+function normalize(d){
+  if(!d||d.app!=='hitmahut'||!['sup','cases','trn'].every(k=>Array.isArray(d[k])))throw Error('bad file');
+  const num=(x,min=0)=>Number.isFinite(+x)?Math.max(min,+x):min,str=x=>x==null?'':String(x);
+  const yr=x=>Math.min(4,num(x,1)),area=x=>AREAS[x]?x:null;
+  const o=k=>d[k]&&typeof d[k]==='object'?d[k]:{};
+  return{app:'hitmahut',v:1,
+    me:{years:Math.min(4,num(o('me').years||4,2)),year:yr(o('me').year),note:str(o('me').note)},
+    sup:d.sup.filter(e=>e&&area(e.area)).map(e=>({id:str(e.id),date:str(e.date),area:e.area,kind:e.kind==='grp'?'grp':'ind',h:num(e.h),who:str(e.who),other:!!e.other,note:str(e.note)})),
+    cases:d.cases.filter(e=>e&&Object.hasOwn(TYPES,e.type)).map(e=>({id:str(e.id),type:e.type,code:str(e.code),age:str(e.age),n:num(e.n),date:str(e.date),year:yr(e.year),qty:num(e.qty,1),approach:str(e.approach),kind:str(e.kind),form:!!e.form,group:!!e.group,done:!!e.done,note:str(e.note)})),
+    trn:d.trn.filter(Boolean).map(e=>({id:str(e.id),name:str(e.name),area:area(e.area)||'gen',h:num(e.h),who:str(e.who),year:yr(e.year)})),
+    fw:{elem:num(o('fw').elem),sped:num(o('fw').sped),third:num(o('fw').third)},
+    exam:Object.fromEntries(Object.keys(EXAM).map(k=>[k,{done:!!o('exam')[k]?.done,age:str(o('exam')[k]?.age)}])),
+    prior:{unit:+o('prior').unit===1.5?1.5:1,...Object.fromEntries(PRIOR.flatMap(([,f])=>Object.keys(f)).map(k=>[k,num(o('prior')[k])]))},
+    checks:Object.fromEntries(Object.entries(o('checks')).map(([k,v])=>[k,!!v])),
+    backupAt:num(d.backupAt)};
+}
+const EMPTY=()=>normalize({app:'hitmahut',sup:[],cases:[],trn:[]});
+</script>
+
+<script>
+const KEY='hitmahut',$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const today=()=>new Date().toLocaleDateString('sv');
+const dmy=d=>d?d.split('-').reverse().join('.'):'';
+let toastT;
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad':'';clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',bad?8000:2500)}
+
+function load(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY);return raw?normalize(JSON.parse(raw)):EMPTY()}
+  catch{if(raw)try{localStorage.setItem(KEY+'_bad',raw)}catch{};setTimeout(()=>toast('לא הצלחתי לקרוא את הנתונים השמורים. כדאי לשחזר מגיבוי.',1));return EMPTY()}
+}
+let S=load();
+function save(msg){
+  try{localStorage.setItem(KEY,JSON.stringify(S));if(msg)toast(msg)}
+  catch{toast('השמירה נכשלה! כדאי לשמור גיבוי עכשיו.',1)}
+  render();
+}
+addEventListener('storage',e=>{if(e.key===KEY){S=load();fillForms();render()}});
+
+function go(tab){
+  $$('[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==tab);
+  $$('nav button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function paceText(r){
+  const{year,years}=S.me;
+  if(met(r))return'<p class="ok">✓ הושלם</p>';
+  const left=`<p class="mut">חסר עוד ${fmt(r.req-r.have)}</p>`;
+  if(r.have>=r.req*Math.min(1,year/years))return left+'<p class="ok">עברת את יעד השנה</p>';
+  return left+(r.have>=r.req*(year-1)/years?`<p class="mut">יעד לסוף שנה ${year}: ${fmt(r.req*year/years)}</p>`:'<p class="warn">מתחת לקצב</p>');
+}
+const bar=r=>`<progress max="${r.req??r.max}" value="${Math.min(r.have,r.req??r.max)}" aria-label="${esc(r.t)}"></progress>`;
+const CHECKS=()=>[
+  ...Array.from({length:S.me.years},(_,i)=>['eval'+(i+1),`חוות דעת מכל המדריכים, שנה ${i+1}, הועלו לפורטל`]),
+  ['c_diag','קורס דיאגנוסטיקה למתמחים (חובה למי שהחלה בתשפ״ו ואילך; מחליף את לקויות למידה א׳+ב׳)'],
+  ['c_sys','קורס מערכתי למתמחים (חובה למסיימות החל מתשפ״ו)'],
+  ['d_job','אישור העסקה והיקף משרה מהרשות המקומית'],
+  ['d_rikuz','גיליון ריכוז נתונים חתום מכל מוסד'],
+  ['d_merakez','מסמך מרכז לסיום התמחות מהמוסד האחרון'],
+  ['d_mgr','חוות דעת מנהל/ת המוסד והמדריך/ה האחראי/ת'],
+  ['d_cert','אישורי השתתפות בהשתלמויות'],
+  ['d_exam','בקשה לסיום התמחות ולבחינה הוגשה']];
+
+function item(list,e,title,sub,extra=''){
+  return`<div class="row"><div class="top"><span>${title}</span></div><p class="mut">${sub}</p>${e.note?`<p class="mut">${esc(e.note)}</p>`:''}
+  <div class="btns sm" data-id="${esc(e.id)}" data-in="${list}">${extra}<button class="s" data-act="edit">עריכה</button><button class="d" data-act="del">מחיקה</button></div></div>`;
+}
+const priorRows=s=>PRIOR.flatMap(([g,f])=>Object.entries(f).filter(([k])=>s.prior[k]).map(([k,t])=>[g,t,s.prior[k]]));
+const size=s=>s.sup.length+s.cases.length+s.trn.length+priorRows(s).length;
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'');
+const areaName=k=>AREAS[k]?.t||'אחר';
+const status=e=>{const m=TYPES[e.type].min;return counts(e)?'<span class="ok">✓ נספר</span>':m?`<span class="warn">בתהליך ${e.n}/${m}</span>`:'<span class="warn">בתהליך</span>'};
+const caseSub=e=>[e.qty>1?e.qty+' מקרים':'',e.age,e.approach||e.kind,'שנה '+e.year,dmy(e.date),e.form?'פורמולציה ✓':'',e.group?'קבוצתי':''].filter(Boolean).map(esc).join(' · ');
+
+function render(){
+  const R=requirements(S),total=size(S);
+  $('#yearLine').textContent=`שנה ${S.me.year} מתוך ${S.me.years}`;
+  $('#cards').innerHTML=R.map(g=>{
+    const m=g.rows[0],openSub=g.rows.slice(1).filter(r=>!met(r)).length;
+    return`<div class="box"><b>${g.t}</b><div class="big">${fmt(m.have)} <small>/ ${m.req} ${m.u}</small></div>${bar(m)}${g.pace?paceText(m):met(m)?'<p class="ok">✓ הושלם</p>':`<p class="mut">חסר עוד ${fmt(m.req-m.have)}</p>`}${met(m)&&openSub?`<p class="warn">נשארו ${openSub} דרישות פנימיות</p>`:''}</div>`}).join('');
+  $('#reqs').innerHTML=R.map(g=>`<div class="card"><h2>${g.t}</h2>${g.rows.map(r=>`<div class="row"><div class="top"><span>${r.t}</span><span class="${met(r)?'ok':''}">${met(r)&&r.max==null?'✓ ':''}${fmt(r.have)} / ${r.max!=null?'עד '+r.max:r.req} ${r.u}</span></div>${bar(r)}${r.note?`<p class="mut">${esc(r.note)}</p>`:''}${!met(r)&&r.over?`<p class="warn">${r.over}</p>`:''}</div>`).join('')}</div>`).join('');
+
+  const none='<p class="mut">עוד אין רישומים.</p>';
+  $('#list-sup').innerHTML=[...S.sup].sort(byDate).map(e=>item('sup',e,`${areaName(e.area)} · ${e.kind==='grp'?'קבוצתית':'פרטנית'}`,`${dmy(e.date)} · ${fmt(e.h)} שעות${e.kind==='grp'?` (מוכרות ${fmt(credited(e))})`:''} · ${esc(e.who)}${e.other?' · תחום אחר':''}`)).join('')||none;
+  $('#list-cases').innerHTML=[...S.cases].sort((a,b)=>counts(a)-counts(b)||byDate(a,b)).map(e=>item('cases',e,esc(e.code),`${TYPES[e.type].t} · ${status(e)}<br>${caseSub(e)}`,TYPES[e.type].min&&e.qty===1?`<button data-act="plus" aria-label="הוספת פגישה ל${esc(e.code)}">+1 פגישה (${e.n})</button>`:'')).join('')||none;
+  $('#list-trn').innerHTML=S.trn.map(e=>item('trn',e,esc(e.name),`${areaName(e.area)} · ${fmt(e.h)} שעות · שנה ${e.year}${e.who?' · '+esc(e.who):''}`)).join('')||none;
+  $('#checks').innerHTML=CHECKS().map(([k,t])=>`<label class="chk row"><input type="checkbox" data-check="${k}" ${S.checks[k]?'checked':''}>${t}</label>`).join('');
+  $('#whos').innerHTML=[...new Set(S.sup.map(e=>e.who))].map(w=>`<option value="${esc(w)}">`).join('');
+
+  const days=S.backupAt?Math.floor((Date.now()-S.backupAt)/864e5):null;
+  $('#backupLine').textContent=`${total} רישומים בטלפון. `+(days==null?'עוד לא נשמר גיבוי.':days?`הגיבוי האחרון: לפני ${days} ימים.`:'הגיבוי האחרון: היום.');
+  $('#backupWarn').hidden=!(total>=3&&(days==null||days>30));
+  $('#backupWarn').innerHTML='<b>הגיע הזמן לגבות.</b> הנתונים קיימים רק בטלפון הזה. <button class="s" data-goto>לגיבוי</button>';
+  $('[data-goto]').onclick=()=>go('backup');
+}
+
+// טפסי רישום
+function caseUI(){
+  const f=$('form[data-list=cases]'),t=f.type.value,g=TYPES[t].g;
+  $('#typeHint').textContent=TYPES[t].hint;
+  $$('[data-for]',f).forEach(x=>x.hidden=!x.dataset.for.split(' ').some(k=>k===g||k===t));
+}
+function resetForm(f){
+  f.reset();delete f.dataset.edit;$('[data-cancel]',f).hidden=true;
+  if(f.date&&f.dataset.list==='sup')f.date.value=today();
+  if(f.year)f.year.value=S.me.year;
+  if(f.dataset.list==='cases')caseUI();
+}
+const FLAGS=['other','form','group','done'];
+$$('form[data-list]').forEach(f=>{
+  const list=f.dataset.list;
+  $('[data-cancel]',f).onclick=()=>resetForm(f);
+  if(list==='cases')f.type.onchange=caseUI;
+  f.onsubmit=ev=>{
+    ev.preventDefault();
+    const o=Object.fromEntries(new FormData(f));
+    for(const k of FLAGS)if(f.elements[k])o[k]=f.elements[k].checked;
+    if(o.type==='long'&&o.group)return toast('טיפול קבוצתי לא יכול להיספר כטיפול ארוך טווח. כדאי לבחור סוג אחר.',1);
+    const i=S[list].findIndex(e=>e.id===f.dataset.edit);
+    o.id=i<0?Date.now().toString(36)+Math.random().toString(36).slice(2,6):f.dataset.edit;
+    if(i<0)S[list].push(o);else S[list][i]=o;
+    S=normalize(S);resetForm(f);save(i<0?'נשמר':'עודכן');
+  };
+});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const{id,in:list}=b.parentElement.dataset,e=S[list].find(x=>x.id===id);
+  if(b.dataset.act==='plus'){e.n++;save(e.n===TYPES[e.type].min?'הגעת לסף! המקרה נספר מעכשיו':'נוספה פגישה')}
+  if(b.dataset.act==='del'&&confirm('למחוק את הרישום? אי אפשר לבטל.')){
+    S[list]=S[list].filter(x=>x!==e);const f=$(`form[data-list=${list}]`);if(f.dataset.edit===id)resetForm(f);save('נמחק')}
+  if(b.dataset.act==='edit'){
+    const f=$(`form[data-list=${list}]`);resetForm(f);
+    for(const[k,v]of Object.entries(e)){const x=f.elements[k];if(x)x.type==='checkbox'?x.checked=v:x.value=v}
+    f.dataset.edit=id;$('[data-cancel]',f).hidden=false;if(list==='cases')caseUI();
+    f.closest('.card').scrollIntoView();
+  }
+});
+document.addEventListener('change',ev=>{const k=ev.target.dataset.check;if(k){S.checks[k]=ev.target.checked;save()}});
+
+// טפסים שנשמרים מיד
+$('#exam').innerHTML=Object.entries(EXAM).map(([k,t])=>`<label class="chk full"><input type="checkbox" name="${k}">${t}</label><label class="full">שכבת גיל<select name="${k}_age"><option value="">לא צוין</option><option>גיל רך</option><option>יסודי</option><option>על־יסודי</option></select></label>`).join('');
+$('#prior').innerHTML=PRIOR.map(([g,f],i)=>`<fieldset><legend>${g}</legend>${i?'':'<label class="full">מה סופרים כאן?<select name="unit"><option value="1">שעות (או פגישות של שעה)</option><option value="1.5">פגישות של שעה וחצי</option></select></label>'}${Object.entries(f).map(([k,t])=>`<label${k==='form'?' class="full"':''}>${t}<input type="number" name="${k}" min="0" step="any" inputmode="decimal" placeholder="0"></label>`).join('')}</fieldset>`).join('');
+function fillForms(){
+  for(const k in S.prior)$('#prior').elements[k].value=S.prior[k]||'';
+  for(const k in S.me)$('#me').elements[k].value=S.me[k];
+  for(const k in S.fw)$('#fw').elements[k].value=S.fw[k]||'';
+  for(const k in EXAM){$('#exam').elements[k].checked=S.exam[k].done;$('#exam').elements[k+'_age'].value=S.exam[k].age}
+  $$('form[data-list]').forEach(resetForm);
+}
+$$('#me,#fw,#exam,#prior').forEach(f=>f.onsubmit=e=>e.preventDefault());
+$('#me').onchange=e=>{
+  const f=e.currentTarget;
+  if(+f.year.value>+f.years.value)f.year.value=f.years.value;
+  S.me={years:+f.years.value,year:+f.year.value,note:f.note.value};save('נשמר');
+  $$('form[data-list]').forEach(x=>{if(!x.dataset.edit&&x.year)x.year.value=S.me.year});
+};
+$('#prior').onchange=e=>{S.prior=Object.fromEntries(new FormData(e.currentTarget));S=normalize(S);save('נשמר')};
+$('#fw').onchange=e=>{S.fw=Object.fromEntries(new FormData(e.currentTarget));S=normalize(S);save('נשמר')};
+$('#exam').onchange=e=>{const f=e.currentTarget;for(const k in EXAM)S.exam[k]={done:f.elements[k].checked,age:f.elements[k+'_age'].value};save('נשמר')};
+
+// קבצים: תפריט השיתוף של הטלפון, ואם אין אז הורדה. מחזיר false אם בוטל
+async function giveFile(name,type,text){
+  const file=new File([text],name,{type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return true}catch(e){if(e.name==='AbortError')return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true;
+}
+$('#doBackup').onclick=async()=>{
+  const at=Date.now();
+  // txt ולא json: כרום באנדרואיד לא משתף קובצי json
+  if(await giveFile(`hitmahut-${today()}.txt`,'text/plain',JSON.stringify({...S,backupAt:at}))){S.backupAt=at;save('הגיבוי מוכן')}
+};
+$('#doImport').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let d;try{d=normalize(JSON.parse(await f.text()))}catch{return toast('זה לא קובץ גיבוי תקין. שום דבר לא השתנה.',1)}
+  if(!confirm(`בגיבוי יש ${size(d)} רישומים. הם יחליפו את ${size(S)} הרישומים שבטלפון. להמשיך?`))return;
+  S=d;fillForms();save('הנתונים שוחזרו');
+};
+$('#wipe').onclick=()=>{if(confirm('למחוק את כל הנתונים מהטלפון? בלי גיבוי אי אפשר לשחזר.')){S=EMPTY();fillForms();save('הכול נמחק')}};
+
+function summary(){
+  const table=(h,rows)=>rows.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`:'<p>אין רישומים.</p>';
+  const whos=[...new Set(S.sup.map(e=>e.who))].map(w=>{
+    const m=S.sup.filter(e=>e.who===w),d=m.map(e=>e.date).filter(Boolean).sort(),h=k=>fmt(sum(m.filter(e=>e.area===k),credited));
+    return[w,`${dmy(d[0])} עד ${dmy(d.at(-1))}`,h('sys'),h('diag'),h('ther'),fmt(sum(m,credited))]});
+  const cs=g=>S.cases.filter(e=>TYPES[e.type].g===g).sort((a,b)=>a.type.localeCompare(b.type)||a.year-b.year);
+  const st=e=>counts(e)?'נספר':'בתהליך';
+  return`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>סיכום התמחות</title><style>body{font:14px/1.5 Arial,sans-serif;margin:20px;color:#16211f}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border:1px solid #b9cac6;padding:5px 7px;text-align:right;vertical-align:top}th{background:#e0efed}</style>
+  <h1>סיכום חובות התמחות</h1><p>הופק ב־${dmy(today())}. מעקב אישי, לא אישור רשמי.</p>
+  <h2>מצב החובות</h2>${table(['תחום','דרישה','נצבר','נדרש','מצב'],requirements(S).flatMap(g=>g.rows.map(r=>[g.t,r.t,fmt(r.have),(r.max!=null?'עד '+r.max:r.req)+' '+r.u,met(r)?(r.max!=null?'תקין':'הושלם'):r.max!=null?'חריגה':'חסר '+fmt(r.req-r.have)])))}
+  ${priorRows(S).length?`<h2>נצבר ברישום מרוכז, ללא פירוט</h2><p>כלול במצב החובות. לא מופיע בטבלאות שלמטה. הדרכה נרשמה ב${S.prior.unit===1.5?'פגישות של שעה וחצי':'שעות'}.</p>${table(['תחום','פריט','כמות'],priorRows(S))}`:''}
+  <h2>שעות הדרכה מוכרות לפי מדריך/ה</h2><p>קבוצתית מחושבת לפי שעה וחצי = שעה, לפני תקרת המחצית.</p>${table(['מדריך/ה','תקופה','מערכת','פסיכודיאגנוסטיקה','פסיכותרפיה','סך הכול'],whos)}
+  <h2>מערכת</h2>${table(['סוג','קוד','כמות','שנה','שכבת גיל','כלים והערות','מצב'],cs('sys').map(e=>[TYPES[e.type].t,e.code,e.qty,e.year,e.age,e.note,st(e)]))}
+  <h2>פסיכודיאגנוסטיקה</h2>${table(['סוג','קוד','כמות','שנה','שכבת גיל','סוג אבחון','הערות','מצב'],cs('diag').map(e=>[TYPES[e.type].t,e.code,e.qty,e.year,e.age,e.type==='formal'?e.kind:'',e.note,st(e)]))}
+  <h2>פסיכותרפיה</h2>${table(['סוג','קוד','כמות','שנה','שכבת גיל','גישה','פגישות','כלים וסיבת פנייה','מצב'],cs('ther').map(e=>[TYPES[e.type].t,e.code,e.qty,e.year,e.age,e.approach,e.n,e.note,st(e)]))}
+  <h2>השתלמויות</h2>${table(['שנה','נושא','תחום','מוסד ומרצה','שעות'],S.trn.map(e=>[e.year,e.name,areaName(e.area),e.who,fmt(e.h)]))}
+  <h2>מסמכים ומשימות</h2>${table(['פריט','מצב'],CHECKS().map(([k,t])=>[t,S.checks[k]?'✓':'פתוח']))}</html>`;
+}
+$('#doSummary').onclick=()=>giveFile(`sikum-hitmahut-${today()}.html`,'text/html',summary());
+
+$('#install').hidden=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+navigator.storage?.persist?.();
+fillForms();render();go('home');
+$('#priorCard').open=!size(S);
+</script>
+</body>
+</html>
