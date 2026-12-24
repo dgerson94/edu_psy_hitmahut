@@ -307,12 +307,13 @@ function fmt(x){return String(Math.round(x*10)/10)}
 function normalize(d){
   if(!d||d.app!=='hitmahut'||!['sup','cases','trn'].every(k=>Array.isArray(d[k])))throw Error('bad file');
   const num=(x,min=0)=>Number.isFinite(+x)?Math.max(min,+x):min,str=x=>x==null?'':String(x);
+  const date=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?String(x):'';
   const yr=x=>Math.min(4,num(x,1)),area=x=>AREAS[x]?x:null;
   const o=k=>d[k]&&typeof d[k]==='object'?d[k]:{};
   return{app:'hitmahut',v:1,
     me:{years:Math.min(4,num(o('me').years||4,2)),year:yr(o('me').year),note:str(o('me').note)},
-    sup:d.sup.filter(e=>e&&area(e.area)).map(e=>({id:str(e.id),date:str(e.date),area:e.area,kind:e.kind==='grp'?'grp':'ind',h:num(e.h),who:str(e.who),other:!!e.other,note:str(e.note)})),
-    cases:d.cases.filter(e=>e&&Object.hasOwn(TYPES,e.type)).map(e=>({id:str(e.id),type:e.type,code:str(e.code),age:str(e.age),n:num(e.n),date:str(e.date),year:yr(e.year),qty:num(e.qty,1),approach:str(e.approach),kind:str(e.kind),form:!!e.form,group:!!e.group,done:!!e.done,note:str(e.note)})),
+    sup:d.sup.filter(e=>e&&area(e.area)).map(e=>({id:str(e.id),date:date(e.date),area:e.area,kind:e.kind==='grp'?'grp':'ind',h:num(e.h),who:str(e.who),other:!!e.other,note:str(e.note)})),
+    cases:d.cases.filter(e=>e&&Object.hasOwn(TYPES,e.type)).map(e=>({id:str(e.id),type:e.type,code:str(e.code),age:str(e.age),n:num(e.n),date:date(e.date),year:yr(e.year),qty:num(e.qty,1),approach:str(e.approach),kind:str(e.kind),form:!!e.form,group:!!e.group,done:!!e.done,note:str(e.note)})),
     trn:d.trn.filter(Boolean).map(e=>({id:str(e.id),name:str(e.name),area:area(e.area)||'gen',h:num(e.h),who:str(e.who),year:yr(e.year)})),
     fw:{elem:num(o('fw').elem),sped:num(o('fw').sped),third:num(o('fw').third)},
     exam:Object.fromEntries(Object.keys(EXAM).map(k=>[k,{done:!!o('exam')[k]?.done,age:str(o('exam')[k]?.age)}])),
