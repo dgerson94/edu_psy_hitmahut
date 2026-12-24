@@ -6,51 +6,51 @@
 <!-- אין connect-src: הדפדפן חוסם כל שליחת נתונים מהדף החוצה -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b5f53">
+<meta name="theme-color" content="#6a2596">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ההתמחות שלי">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
 <title>מעקב חובות התמחות</title>
 <style>
-:root{--g:#0b6e5f;--gd:#0a4f47;--soft:#e0efed;--bg:#edf3f1;--ink:#16211f;--mut:#50615d;--line:#d5e0dd;--warn:#a8480c;--warnbg:#fdeedd;color-scheme:light}
+:root{--g:#7b2d9f;--gd:#5a1d78;--pk:#c4246f;--grad:linear-gradient(225deg,#6a2596,#c4246f);--soft:#f8e6f3;--bg:#fbf3fa;--ink:#2a1833;--mut:#69546f;--line:#ecd9ea;--shadow:0 4px 18px #7b2d9f17;--warn:#a8480c;--warnbg:#fdeedd;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Arial,sans-serif;padding:max(12px,env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
 main,header{max-width:900px;margin:0 auto 14px}
-header{background:linear-gradient(225deg,var(--g),var(--gd));color:#fff;border-radius:20px;padding:20px}
+header{background:radial-gradient(circle at 8% 10%,#ffffff2b 0 70px,transparent 71px),radial-gradient(circle at 22% 105%,#ffffff1c 0 90px,transparent 91px),var(--grad);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 8px 26px #7b2d9f40}
 h1{margin:0 0 4px;font-size:1.7rem;line-height:1.2}h2{margin:0 0 4px;font-size:1.15rem}h3{margin:18px 0 2px;font-size:1rem}
 header p{margin:0 0 12px}
-.chip{display:inline-block;border:1px solid #ffffff66;background:#ffffff26;border-radius:99px;padding:3px 12px;margin:0 0 6px 4px;font-size:.85rem;font-weight:600}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.chip{display:inline-block;border:1px solid #ffffff66;background:#3b0f5559;border-radius:99px;padding:3px 12px;margin:0 0 6px 4px;font-size:.85rem;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}h2,legend{color:var(--gd)}
 .mut{color:var(--mut);font-size:.9rem;margin:2px 0}
 .note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.92rem;margin:10px 0}
 .note.w{background:var(--warnbg)}
 .warn{color:var(--warn);font-weight:600;font-size:.88rem;margin:2px 0}.ok{color:var(--g);font-weight:700}p.ok{margin:2px 0;font-size:.9rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.big{font-size:1.7rem;font-weight:800;line-height:1.2}.big small{font-size:.9rem;font-weight:600;color:var(--mut)}
-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:#d5e1de;margin:6px 0}
-progress::-webkit-progress-bar{background:#d5e1de}progress::-webkit-progress-value{background:var(--g)}progress::-moz-progress-bar{background:var(--g)}
+.box{background:linear-gradient(180deg,#fff,#fdf6fb);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.big{font-size:1.7rem;font-weight:800;line-height:1.2;color:var(--pk)}.big small{font-size:.9rem;font-weight:600;color:var(--mut)}
+progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:#f0dced;margin:6px 0}
+progress::-webkit-progress-bar{background:#f0dced}progress::-webkit-progress-value{background:var(--grad);border-radius:9px}progress::-moz-progress-bar{background:var(--grad);border-radius:9px}
 .row{border-bottom:1px solid var(--line);padding:10px 0}.row:last-child{border:0}
 .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}.top span:last-child{white-space:nowrap}
 fieldset{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;min-width:0}legend{font-weight:800;padding:0 6px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 label{font-weight:600;font-size:.92rem;min-width:0}.full{grid-column:1/-1}
 /* 16px לפחות: אחרת אייפון עושה זום בכל לחיצה על שדה */
-input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px;border:1px solid #b9cac6;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px}
-input[type=checkbox]{display:inline-block;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--g);flex:none}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px;border:1px solid #c9a9cd;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px}
+input[type=checkbox]{display:inline-block;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--pk);flex:none}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
-button{min-height:46px;border:0;border-radius:12px;padding:10px 18px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button{min-height:46px;border:0;border-radius:99px;padding:10px 20px;background:var(--grad);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 button.s{background:var(--soft);color:var(--gd)}button.d{background:none;color:var(--warn)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btns.sm button{min-height:44px;padding:6px 14px;font-size:.9rem}
 :focus-visible{outline:3px solid #e39b3b;outline-offset:2px}
-nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 18px #7b2d9f1c;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav button{flex:1;min-width:0;background:none;color:var(--mut);border-radius:0;padding:7px 0;font-size:.76rem;border-top:3px solid transparent}
-nav button[aria-current=page]{color:var(--gd);border-color:var(--g)}nav i{display:block;font-style:normal;font-size:1.25rem;line-height:1.3}
-#toast{position:fixed;inset:auto 16px calc(88px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:#16211f;color:#fff;border-radius:12px;padding:12px 16px;text-align:center;z-index:3}
+nav button[aria-current=page]{color:var(--pk);border-color:var(--pk);background:linear-gradient(180deg,#fdeaf5,#fff)}nav i{display:block;font-style:normal;font-size:1.25rem;line-height:1.3}
+#toast{position:fixed;inset:auto 16px calc(88px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:var(--gd);color:#fff;border-radius:12px;padding:12px 16px;text-align:center;z-index:3}
 #toast:empty{display:none}#toast.bad{background:#9c2b10}
 [hidden]{display:none!important}
-summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+
 a{color:var(--g)}
 </style>
 </head>
@@ -69,13 +69,7 @@ a{color:var(--g)}
     <p class="note"><b>אייפון:</b> בספארי, כפתור השיתוף ← ״הוספה למסך הבית״.<br><b>אנדרואיד:</b> בכרום, תפריט ⋮ ← ״הוספה למסך הבית״.</p>
   </div>
   <div class="card note w" id="backupWarn"></div>
-  <details class="card" id="priorCard">
-    <summary>✍️ מה שכבר עשיתי: רישום מרוכז</summary>
-    <p class="mut">כותבים רק כמה נעשה <b>עד היום</b>, בלי תאריכים ובלי פרטים. מה שלא רלוונטי משאירים ריק. אפשר לחזור ולתקן בכל זמן.</p>
-    <form id="prior"></form>
-    <p class="note w">מכאן והלאה רושמים בלשוניות רק דברים <b>חדשים</b>, כדי שלא ייספרו פעמיים. טיפול שעוד לא הגיע לסף הפגישות רושמים בלשונית ״מקרים״.</p>
-    <p class="mut">בסוף ההתמחות הגיליון הרשמי ידרוש פירוט של כל מקרה וחתימות מדריכים, אז כדאי לשמור את החומרים מהתקופה הזו.</p>
-  </details>
+  <p class="note" id="priorHint">✍️ כבר התחלת את ההתמחות? <button data-goprior>לרשום מה שכבר עשיתי</button></p>
   <div class="card">
     <h2>ההתקדמות שלי</h2>
     <p class="mut" id="yearLine"></p>
@@ -98,7 +92,7 @@ a{color:var(--g)}
   <div class="card">
     <h2>רישום הדרכה</h2>
     <p class="mut">פרטנית נספרת במלואה. קבוצתית: שעה וחצי = שעה מוכרת, עד מחצית מכל תחום.</p>
-    <p class="note">הדרכות מהעבר? בלשונית ״סקירה״ אפשר לרשום רק את המספר הכולל, בלי פרטים.</p>
+    <p class="note">הדרכות מהעבר? בלשונית ״מהעבר״ אפשר לרשום רק את המספר הכולל, בלי פרטים.</p>
     <form data-list="sup">
       <label>תאריך<input type="date" name="date" required></label>
       <label>תחום<select name="area"><option value="sys">מערכת</option><option value="diag">פסיכודיאגנוסטיקה</option><option value="ther">פסיכותרפיה</option></select></label>
@@ -179,10 +173,20 @@ a{color:var(--g)}
   </div>
 </section>
 
+<section data-tab="prior" hidden>
+  <div class="card">
+    <h2>✍️ מה שכבר עשיתי: רישום מרוכז</h2>
+    <p class="mut">כותבים רק כמה נעשה <b>עד היום</b>, בלי תאריכים ובלי פרטים. מה שלא רלוונטי משאירים ריק. אפשר לחזור ולתקן בכל זמן.</p>
+    <form id="prior"></form>
+    <p class="note w">מכאן והלאה רושמים בלשוניות רק דברים <b>חדשים</b>, כדי שלא ייספרו פעמיים. טיפול שעוד לא הגיע לסף הפגישות רושמים בלשונית ״מקרים״.</p>
+    <p class="mut">בסוף ההתמחות הגיליון הרשמי ידרוש פירוט של כל מקרה וחתימות מדריכים, אז כדאי לשמור את החומרים מהתקופה הזו.</p>
+  </div>
+</section>
+
 <section data-tab="backup" hidden>
   <div class="card">
     <h2>גיבוי הנתונים</h2>
-    <p class="mut">הנתונים קיימים רק בטלפון הזה. אם הוא יאבד או יוחלף, רק קובץ גיבוי ישחזר אותם. כדאי לשמור גיבוי פעם בחודש.</p>
+    <p class="mut">הנתונים קיימים רק בטלפון הזה. אם הוא יאבד או יוחלף, רק קובץ גיבוי ישחזר אותם. פעם בשבוע תופיע בלשונית ״סקירה״ תזכורת, ולחיצה אחת בה שומרת גיבוי.</p>
     <div class="btns"><button id="doBackup">⬇️ שמירת גיבוי</button><button class="s" id="doImport">⬆️ שחזור מגיבוי</button></div>
     <input type="file" id="file" accept=".txt,text/plain" hidden aria-label="קובץ גיבוי">
     <p class="mut" id="backupLine"></p>
@@ -206,7 +210,7 @@ a{color:var(--g)}
 </main>
 
 <nav aria-label="ראשי">
-  <button data-go="home"><i>🏠</i>סקירה</button><button data-go="reqs"><i>🎯</i>חובות</button><button data-go="sup"><i>🗓️</i>הדרכות</button><button data-go="cases"><i>🧩</i>מקרים</button><button data-go="trn"><i>🎓</i>הכשרות</button><button data-go="backup"><i>💾</i>גיבוי</button>
+  <button data-go="home"><i>🏠</i>סקירה</button><button data-go="reqs"><i>🎯</i>חובות</button><button data-go="sup"><i>🗓️</i>הדרכות</button><button data-go="cases"><i>🧩</i>מקרים</button><button data-go="trn"><i>🎓</i>הכשרות</button><button data-go="prior"><i>✍️</i>מהעבר</button><button data-go="backup"><i>💾</i>גיבוי</button>
 </nav>
 <div id="toast" role="status"></div>
 
@@ -399,9 +403,10 @@ function render(){
 
   const days=S.backupAt?Math.floor((Date.now()-S.backupAt)/864e5):null;
   $('#backupLine').textContent=`${total} רישומים בטלפון. `+(days==null?'עוד לא נשמר גיבוי.':days?`הגיבוי האחרון: לפני ${days} ימים.`:'הגיבוי האחרון: היום.');
-  $('#backupWarn').hidden=!(total>=3&&(days==null||days>30));
-  $('#backupWarn').innerHTML='<b>הגיע הזמן לגבות.</b> הנתונים קיימים רק בטלפון הזה. <button class="s" data-goto>לגיבוי</button>';
-  $('[data-goto]').onclick=()=>go('backup');
+  $('#priorHint').hidden=!!total;
+  $('#backupWarn').hidden=!(total>=1&&(days==null||days>=7));
+  $('#backupWarn').innerHTML=`<p><b>💾 הגיע הזמן לגיבוי השבועי.</b> ${days==null?'עוד לא נשמר גיבוי.':`הגיבוי האחרון היה לפני ${days} ימים.`} לוחצים, ובוחרים איפה לשמור מחוץ לטלפון: מייל לעצמך, וואטסאפ לעצמך או ענן.</p><button data-goto>שמירת גיבוי עכשיו</button>`;
+  $('[data-goto]').onclick=()=>$('#doBackup').click();
 }
 
 // טפסי רישום
@@ -498,7 +503,7 @@ function summary(){
     return[w,`${dmy(d[0])} עד ${dmy(d.at(-1))}`,h('sys'),h('diag'),h('ther'),fmt(sum(m,credited))]});
   const cs=g=>S.cases.filter(e=>TYPES[e.type].g===g).sort((a,b)=>a.type.localeCompare(b.type)||a.year-b.year);
   const st=e=>counts(e)?'נספר':'בתהליך';
-  return`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>סיכום התמחות</title><style>body{font:14px/1.5 Arial,sans-serif;margin:20px;color:#16211f}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border:1px solid #b9cac6;padding:5px 7px;text-align:right;vertical-align:top}th{background:#e0efed}</style>
+  return`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>סיכום התמחות</title><style>body{font:14px/1.5 Arial,sans-serif;margin:20px;color:#2a1833}h1,h2{color:#5a1d78}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border:1px solid #d9bfdc;padding:5px 7px;text-align:right;vertical-align:top}th{background:#f8e6f3}</style>
   <h1>סיכום חובות התמחות</h1><p>הופק ב־${dmy(today())}. מעקב אישי, לא אישור רשמי.</p>
   <h2>מצב החובות</h2>${table(['תחום','דרישה','נצבר','נדרש','מצב'],requirements(S).flatMap(g=>g.rows.map(r=>[g.t,r.t,fmt(r.have),(r.max!=null?'עד '+r.max:r.req)+' '+r.u,met(r)?(r.max!=null?'תקין':'הושלם'):r.max!=null?'חריגה':'חסר '+fmt(r.req-r.have)])))}
   ${priorRows(S).length?`<h2>נצבר ברישום מרוכז, ללא פירוט</h2><p>כלול במצב החובות. לא מופיע בטבלאות שלמטה. הדרכה נרשמה ב${S.prior.unit===1.5?'פגישות של שעה וחצי':'שעות'}.</p>${table(['תחום','פריט','כמות'],priorRows(S))}`:''}
@@ -514,7 +519,7 @@ $('#doSummary').onclick=()=>giveFile(`sikum-hitmahut-${today()}.html`,'text/html
 $('#install').hidden=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 navigator.storage?.persist?.();
 fillForms();render();go('home');
-$('#priorCard').open=!size(S);
+$('[data-goprior]').onclick=()=>go('prior');
 </script>
 </body>
 </html>
